@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<div class="detail"><div>{% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% else %}<div class="ph"></div>{% endif %}</div>
+<div><h1>{{ p.name }}</h1><p class="muted">{{ p.category }} · listed by {{ p.owner }}</p>{% if p.pickup_location %}<p>Pickup: <b>{{ p.pickup_location }}</b></p>{% endif %}
+<p>{{ p.description }}</p><p><b>₹{{ p.price_per_day|int }}</b> per day</p>
+{% if booked %}<p class="muted">Already booked:<br>{% for b in booked %}{{ b.start_date }} to {{ b.end_date }}<br>{% endfor %}</p>{% endif %}
+{% if p.available %}
+<form class="stack" method="post"><label>Start date <input type="date" name="start" id="s" min="{{ today }}" required></label>
+<label>End date <input type="date" name="end" id="e" min="{{ today }}" required></label>
+<p id="est" class="muted">Pick dates to see the estimate.</p><button>Request booking</button></form>
+<script>
+const s=document.getElementById('s'),e=document.getElementById('e'),est=document.getElementById('est'),r={{ p.price_per_day|float }};
+function calc(){if(s.value&&e.value){const d=(new Date(e.value)-new Date(s.value))/864e5+1;
+est.textContent=d>0?d+' day(s) = ₹'+(d*r).toFixed(0):'End date must not be before the start date.'}}
+s.onchange=e.onchange=calc;
+</script>
+{% else %}<p>This product isn't available right now.</p>{% endif %}</div></div>
+{% endblock %}

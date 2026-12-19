@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>Need it for a few days? Borrow it from a classmate.</h1>
+<p class="muted">Textbooks, calculators, lab gear, cycles and hostel essentials, rented by the day from students on your campus.</p>
+<form class="search" method="get">
+<input name="q" value="{{ s }}" placeholder="Search products" aria-label="Search">
+<select name="category" aria-label="Category"><option value="">All categories</option>
+{% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if cat|string==c.id|string }}>{{ c.name }}</option>{% endfor %}</select>
+<select name="sort" aria-label="Sort"><option value="new">Newest</option>
+<option value="low" {{ 'selected' if sort=='low' }}>Price: low to high</option>
+<option value="high" {{ 'selected' if sort=='high' }}>Price: high to low</option></select>
+<button>Search</button></form>
+<div class="grid">{% for p in products %}
+<a class="card" href="{{ url_for('product', pid=p.id) }}">
+{% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% else %}<div class="ph"></div>{% endif %}
+<span class="price">₹{{ p.price_per_day|int }}/day</span>
+<div><h3>{{ p.name }}</h3><span class="muted">{{ p.category }}{% if p.pickup_location %} · {{ p.pickup_location }}{% endif %}</span></div></a>
+{% else %}<p>No products match. Try another search or category.</p>{% endfor %}</div>
+{% endblock %}

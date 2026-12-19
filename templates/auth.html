@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'Create your account' if mode=='register' else 'Log in' }}</h1>
+<form class="stack" method="post">
+{% if mode=='register' %}<input name="name" placeholder="Full name" required>
+<input name="college_id" placeholder="College ID / roll number" required>
+<input name="department" placeholder="Department and year (e.g. BCA, Sem 6)" required>{% endif %}
+<input name="email" type="email" placeholder="Email" required>
+<input name="password" type="password" placeholder="Password" required>
+{% if mode=='register' %}<select name="role"><option value="customer">I want to borrow items from students</option><option value="owner">I want to lend my items</option></select>{% endif %}
+<button>{{ 'Sign up' if mode=='register' else 'Log in' }}</button></form>
+{% endblock %}

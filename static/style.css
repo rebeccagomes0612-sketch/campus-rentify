@@ -1,0 +1,29 @@
+:root{--ink:#14213d;--paper:#f7f8fb;--blue:#2c4fd6;--tag:#ffcf3f;--line:#dde1ea;--ok:#1d7a4d;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none}
+nav{background:var(--ink);display:flex;gap:18px;align-items:center;padding:14px 5vw;flex-wrap:wrap}
+nav a{color:#fff}nav .logo{font-size:1.4rem;font-weight:800;margin-right:auto}
+main{max-width:1080px;margin:0 auto;padding:28px 5vw 60px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin:0 0 8px}h2{margin-top:36px}
+.flash{background:var(--tag);padding:10px 5vw;font-weight:600}
+form.search{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+input,select,textarea,button{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+form.stack{display:grid;gap:12px;max-width:420px}form.stack.wide{max-width:640px}
+button,.btn{background:var(--blue);color:#fff;border:0;cursor:pointer;border-radius:6px;padding:10px 16px;display:inline-block}
+button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button.bad{background:var(--bad)}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative;color:var(--ink)}
+.card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e6e9f2;display:block}
+.card div{padding:14px}.card h3{margin:0 0 4px;font-size:1.05rem}.muted{color:#5b6679;font-size:.9rem}
+.price{position:absolute;top:12px;right:0;background:var(--tag);font-weight:800;padding:4px 14px 4px 18px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+.detail{display:grid;grid-template-columns:1.2fr 1fr;gap:32px}@media(max-width:760px){.detail{grid-template-columns:1fr}}
+.detail img{width:100%;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}.scroll{overflow-x:auto}
+.badge{padding:2px 10px;border-radius:99px;font-size:.85rem;background:var(--line)}
+.approved{background:#d6f0e2;color:var(--ok)}.rejected{background:#f8dcda;color:var(--bad)}.pending{background:#fff0bd}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stats div{background:#fff;border:1px solid var(--line);padding:14px;border-radius:10px}.stats b{font-size:1.6rem;display:block}
+.inline{display:inline}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Rentify – borrow it from a classmate</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><a class="logo" href="{{ url_for('index') }}">Campus Rentify</a>
+<a href="{{ url_for('index') }}">Browse</a>
+{% if session.uid %}
+ {% if session.role=='customer' %}<a href="{{ url_for('my_bookings') }}">My bookings</a>{% endif %}
+ {% if session.role=='owner' %}<a href="{{ url_for('owner') }}">My listings</a>{% endif %}
+ {% if session.role=='admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+ <a href="{{ url_for('logout') }}">Log out ({{ session.name }})</a>
+{% else %}<a href="{{ url_for('login') }}">Log in</a><a href="{{ url_for('register') }}">Sign up</a>{% endif %}
+</nav>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+<main>{% block body %}{% endblock %}</main></body></html>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<h1>Admin dashboard</h1>
+<div class="stats"><div><b>{{ stats.users }}</b>Users</div><div><b>{{ stats.products }}</b>Products</div>
+<div><b>{{ stats.bookings }}</b>Bookings</div><div><b>₹{{ stats.revenue|int }}</b>Approved value</div></div>
+<h2>Users</h2><div class="scroll"><table><tr><th>Name</th><th>Email</th><th>College ID</th><th>Department</th><th>Role</th><th>Joined</th></tr>
+{% for u in users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.college_id }}</td><td>{{ u.department }}</td><td>{{ u.role }}</td><td>{{ u.created_at }}</td></tr>{% endfor %}</table></div>
+<h2>Products</h2><div class="scroll"><table><tr><th>Name</th><th>Owner</th><th>Price/day</th><th></th></tr>
+{% for p in prods %}<tr><td>{{ p.name }}</td><td>{{ p.owner }}</td><td>₹{{ p.price_per_day|int }}</td><td>
+<form method="post" action="{{ url_for('product_action', pid=p.id, action='delete') }}"><button class="bad">Remove</button></form></td></tr>{% endfor %}</table></div>
+<h2>Bookings</h2><div class="scroll"><table><tr><th>Product</th><th>Customer</th><th>Dates</th><th>Total</th><th>Status</th></tr>
+{% for r in rows %}<tr><td>{{ r.product }}</td><td>{{ r.customer }}</td><td>{{ r.start_date }} to {{ r.end_date }}</td><td>₹{{ r.total|int }}</td>
+<td><span class="badge {{ r.status }}">{{ r.status }}</span></td></tr>{% endfor %}</table></div>
+{% endblock %}

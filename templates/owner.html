@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}<h1>My listings</h1>
+<form class="stack wide" method="post" action="{{ url_for('add_product') }}">
+<input name="name" placeholder="Product name" required>
+<select name="category">{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+<textarea name="description" rows="3" placeholder="Describe the product and its condition"></textarea>
+<input name="image_url" placeholder="Image URL (optional)">
+<input name="pickup" placeholder="Pickup spot (e.g. Library gate, Hostel B)" required>
+<input name="price" type="number" min="1" step="1" placeholder="Price per day (₹)" required>
+<button>List product</button></form>
+<h2>Your products</h2><div class="scroll"><table><tr><th>Name</th><th>Price/day</th><th>Status</th><th></th></tr>
+{% for p in prods %}<tr><td><a href="{{ url_for('product', pid=p.id) }}">{{ p.name }}</a></td><td>₹{{ p.price_per_day|int }}</td>
+<td>{{ 'Available' if p.available else 'Hidden' }}</td><td>
+<form class="inline" method="post" action="{{ url_for('product_action', pid=p.id, action='toggle') }}"><button class="alt">{{ 'Hide' if p.available else 'Show' }}</button></form>
+<form class="inline" method="post" action="{{ url_for('product_action', pid=p.id, action='delete') }}"><button class="bad">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="4">Nothing listed yet.</td></tr>{% endfor %}</table></div>
+<h2>Booking requests</h2><div class="scroll"><table><tr><th>Product</th><th>Customer</th><th>Dates</th><th>Total</th><th>Status</th><th></th></tr>
+{% for r in reqs %}<tr><td>{{ r.product }}</td><td>{{ r.customer }}<br><span class="muted">{{ r.college_id }} · {{ r.department }}</span></td><td>{{ r.start_date }} to {{ r.end_date }}</td><td>₹{{ r.total|int }}</td>
+<td><span class="badge {{ r.status }}">{{ r.status }}</span></td><td>
+{% if r.status=='pending' %}<form class="inline" method="post" action="{{ url_for('booking_action', bid=r.id, action='approve') }}"><button>Approve</button></form>
+<form class="inline" method="post" action="{{ url_for('booking_action', bid=r.id, action='reject') }}"><button class="bad">Reject</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No requests yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

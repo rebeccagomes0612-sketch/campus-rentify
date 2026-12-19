@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>My bookings</h1>
+<div class="scroll"><table><tr><th>Product</th><th>Pickup</th><th>From</th><th>To</th><th>Total</th><th>Status</th></tr>
+{% for r in rows %}<tr><td>{{ r.product }}</td><td>{{ r.pickup_location }}</td><td>{{ r.start_date }}</td><td>{{ r.end_date }}</td><td>₹{{ r.total|int }}</td>
+<td><span class="badge {{ r.status }}">{{ r.status }}</span></td></tr>
+{% else %}<tr><td colspan="6">No bookings yet. <a href="{{ url_for('index') }}">Find something to rent.</a></td></tr>{% endfor %}</table></div>
+{% endblock %}
